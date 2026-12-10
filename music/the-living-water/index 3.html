@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tales For All Time · Tim Seymour · Composer</title>
+    
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Cinzel:wght@400;700&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/video.css">
+    <link rel="stylesheet" href="/player.css"> 
+    <link rel="stylesheet" href="/menu.css">
+    <link rel="stylesheet" href="/flipbook.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.js"></script>
+
+    <style>
+        /* --- LAYOUT OVERRIDE --- */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden; 
+            background-color: #0a0a0a;
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body {
+            display: block !important; 
+        }
+
+        html { 
+            scroll-behavior: smooth; 
+        }
+
+	/* --- VIDEO EMBED STYLING --- */
+        .video-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 30px auto 50px auto;
+            aspect-ratio: 16 / 9;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- HERO SECTION --- */
+		.hero {
+    		width: 100%;
+    		min-height: 100vh;
+    		display: flex;
+    		flex-direction: column;
+    		justify-content: center;
+    		align-items: center;
+    		text-align: center;
+
+    		/* Background Setup */
+    		background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.9)), 
+                		url('/images/Tales-For-All-Time-bg.gif') no-repeat center center;
+    		background-size: cover;
+
+    		padding: 40px 20px;
+    		box-sizing: border-box;
+    		opacity: 0;
+    		transition: opacity 2s ease-out;
+    		overflow: hidden;
+		}
+
+		/* DESKTOP ONLY: 3D Depth */
+		@media (min-width: 1024px) {
+    		.hero {
+        		background-attachment: fixed;
+        		perspective: 1000px; 
+    		}
+		}
+
+		.hero.reveal { opacity: 1; }
+
+		/* 1. INITIAL STATE: Hidden for all hero elements */
+		.hero h1, 
+		.hero-text-block p,
+		.hero-main-sub, 
+		.hero-details, 
+		.hero-credits, 
+		.hero-date {
+    		opacity: 0;
+    		transform: translateY(15px);
+    		transition: opacity 2s ease-out, transform 2s ease-out;
+		}
+
+		/* 2. REVEAL TRIGGERS: Staggered sequence */
+		.hero.reveal h1 { 
+    		opacity: 1; 
+    		transform: translateY(0); 
+		}
+
+		.hero.reveal .hero-main-sub { 
+    		opacity: 1; 
+    		transform: translateY(0); 
+    		transition-delay: 2s; 
+		}
+
+		.hero.reveal .hero-details { 
+    		opacity: 1; 
+    		transform: translateY(0); 
+    		transition-delay: 4.5s; 
+		}
+
+		.hero.reveal .hero-credits { 
+    		opacity: 1; 
+    		transform: translateY(0); 
+    		transition-delay: 7s; 
+		}
+
+		.hero.reveal .hero-date { 
+    		opacity: 1; 
+    		transform: translateY(0); 
+    		transition-delay: 9s; 
+		}
+
+		.hero h1 {
+    		display: inline-block;
+    		font-family: 'Cinzel Decorative', cursive;
+    		font-weight: 400;
+    		font-size: clamp(2.5rem, 8vw, 5rem);
+    		letter-spacing: 0.15em;
+    		margin: 0 0 20px 0;
+    		color: #FFFFFF;
+    		cursor: default;
+    
+    		/* Anchors the growth so it doesn't overlap the sub-text */
+    		transform-origin: center bottom; 
+    		will-change: transform, text-shadow;
+			transform: translateZ(0);
+
+    		/* Transition for smooth transition back from hover to idle pulse */
+    		transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1), 
+                		opacity 2s ease-out, 
+                		text-shadow 1.5s ease;
+
+    		/* The idle pulse animation */
+    		animation: idleGlowPulse 4s infinite ease-in-out;
+		}
+
+		/* Hover state: This automatically overrides the 'idleGlowPulse' for text-shadow 
+   		and adds the scale/translate interaction */
+		.hero h1.is-latched {
+    		animation: latchedGlowPulse 3s infinite ease-in-out;
+    
+    		/* Increased Intensity Shadow */
+    		text-shadow: 
+        		0 0 30px rgba(212, 175, 55, 0.9),    /* Solid gold core */
+        		0 0 60px rgba(212, 175, 55, 0.6),  /* Deeper mid-glow */
+        		0 0 100px rgba(212, 175, 55, 0.3), /* Massive outer bloom */
+        		2px 2px 10px rgba(0, 0, 0, 0.9);
+
+    		/* Smooth hand-off for the shadow */
+    		transition: text-shadow 1.5s ease;
+		}
+
+		/* 3. Match the Shadow Floor interaction to the same zone */
+		.hero h1.is-latched::after {
+    			transform: scale(0.95) translateY(10px);
+    			opacity: 0.5;
+		}
+
+		/* The Keyframes for the idle "breathing" effect */
+		@keyframes idleGlowPulse {
+    		0%, 100% {
+        		/* Starting point: A solid, noticeable baseline glow */
+        		text-shadow: 
+            		0 0 8px rgba(212, 175, 55, 0.3), 
+            		0 0 15px rgba(212, 175, 55, 0.1),
+            		2px 2px 4px rgba(0, 0, 0, 0.8);
+    		}
+    		50% {
+        		/* Peak point: High intensity "bloom" */
+        		text-shadow: 
+            		0 0 30px rgba(212, 175, 55, 1),    /* Full opacity core */
+            		0 0 50px rgba(212, 175, 55, 0.8),  /* Wide strong glow */
+            		0 0 80px rgba(212, 175, 55, 0.4),  /* Massive soft outer bloom */
+            		2px 2px 4px rgba(0, 0, 0, 0.8);
+    		}
+		}
+
+		/* The "Powered Up" version of your pulse */
+		@keyframes latchedGlowPulse {
+    		0%, 100% {
+        		/* High baseline - stronger than your standard idle peak */
+        		text-shadow: 
+            		0 0 30px rgba(212, 175, 55, 0.8),
+            		0 0 60px rgba(212, 175, 55, 0.4),
+            		2px 2px 10px rgba(0, 0, 0, 0.9);
+    		}
+    		50% {
+        		/* Extreme "Engagement" Bloom */
+        		text-shadow: 
+            		0 0 50px rgba(212, 175, 55, 1),
+            		0 0 90px rgba(212, 175, 55, 0.9),
+            		0 0 130px rgba(212, 175, 55, 0.6),
+            		2px 2px 15px rgba(0, 0, 0, 1);
+    		}
+		}
+
+		/* 4. Fix for the "Lost Shadow": Creates a dark floor behind the text */
+		.hero h1::after {
+    		content: attr(data-text); /* Requires you to add data-text="TALES FOR ALL TIME" to your HTML tag */
+    		position: absolute;
+    		top: 0; left: 0;
+    		z-index: -1;
+    		color: transparent;
+    		text-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    		transition: transform 2s ease;
+    		pointer-events: none;
+		}
+
+		.hero h1:hover::after {
+    		/* The shadow stays deeper while the text moves forward */
+    		transform: scale(0.95) translateY(10px);
+    		opacity: 0.5;
+		}
+
+		/* --- TEXT BLOCK LAYOUT --- */
+		.hero-text-block {
+    		max-width: 1200px;
+    		width: 95%;
+    		margin: 0 auto;
+    		font-family: 'Cinzel', serif;
+    		color: #F5F5DC;
+    		text-transform: uppercase;
+		}
+
+		.hero-main-sub { font-size: clamp(0.8rem, 1.5vw, 1.1rem); letter-spacing: 4px; margin-bottom: 10px; }
+		.hero-details { font-size: clamp(0.6rem, 1.2vw, 0.85rem); letter-spacing: 3px; margin-bottom: 10px; font-weight: 300; }
+		.hero-credits { font-size: clamp(0.5rem, 1vw, 0.7rem); letter-spacing: 2px; margin-bottom: 25px; font-weight: 300; }
+		.hero-date { font-size: clamp(1rem, 2vw, 1.3rem); letter-spacing: 6px; font-weight: 400; margin-top: 20px; }
+
+        .container { 
+            width: 100%;
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 10px 20px;
+            box-sizing: border-box;
+        }
+        
+        .brand-title {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #D4AF37;
+        }
+
+        .tm-mark {
+            font-family: 'Cinzel', serif;
+            font-size: 0.25em;
+            vertical-align: top;
+            position: relative;
+            top: 0.6em;
+            margin-left: 8px;
+            opacity: 0.9;
+            font-weight: 700;
+            color: #D4AF37;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.8), 0 0 12px rgba(212, 175, 55, 0.4);
+            letter-spacing: normal;
+        }
+        
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 60px auto;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .section-label {
+    	/* Layout & Font Structure (Maintained) */
+    	font-family: 'Cinzel', serif;
+    	font-size: clamp(1.6rem, 5vw, 2.5rem);
+    	letter-spacing: 5px; 
+    	text-align: center;
+    	margin: -15px auto 60px auto;
+    	padding-bottom: 30px; 
+    	font-weight: 200;
+    	max-width: 800px;
+    	border-bottom: 1px solid rgba(255,255,255,0.1);
+
+    	/* Text remains White */
+    	color: #ffffff; 
+    
+    	/* The Gold Glow Effect */
+    	/* We use a slightly higher opacity here since the text is white */
+    	text-shadow: 
+        	0 0 10px rgba(212, 175, 55, 0.5), 
+        	0 0 20px rgba(212, 175, 55, 0.3);
+
+    	/* Silky transition for the hover intensity */
+    	transition: all 0.6s ease-in-out;
+		}
+
+		/* Hover state: The glow "heats up" */
+		.section-label:hover {
+    		color: #ffffff;
+    		/* We've increased the alpha to 1.0 (full brightness) 
+       		and bumped the blur radiuses for a massive glow */
+    	text-shadow: 
+        	0 0 15px rgba(212, 175, 55, 1),    /* Bright, solid core */
+        	0 0 35px rgba(212, 175, 55, 0.8),  /* Strong mid-glow */
+        	0 0 60px rgba(212, 175, 55, 0.4);  /* Huge wide bloom */
+    
+    		/* Optional: Adding a slight letter-spacing increase on hover 
+       		makes the "light" look like it's pushing the letters apart */
+    	letter-spacing: 7px;
+		}
+
+        /* --- CAROUSEL SYSTEM --- */
+        .intro-carousel-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .carousel-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .image-carousel {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .image-carousel::-webkit-scrollbar { display: none; }
+
+        .carousel-item {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            display: flex;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+            vertical-align: middle; 
+            margin-bottom: -1px; 
+        }
+
+        .intro-text {
+            text-align: left;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #666;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-btn:hover {
+            color: #fff;
+            border-color: #D4AF37;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .carousel-hint {
+            text-align: center;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* --- THE SYMPHONIC MOVEMENTS REVEAL SYSTEM --- */
+        .movements-classic-list { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            max-width: 500px;
+            margin: 0 auto; 
+        }
+
+        .mvt-row { 
+            display: flex; 
+            width: 100%; 
+            margin-bottom: 45px; 
+            text-align: left;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        .mvt-number { 
+            font-family: 'Cinzel', serif; 
+            font-size: 1.1rem; 
+            color: #D4AF37; 
+            min-width: 55px; 
+            opacity: 0.8;
+        }
+
+        .mvt-title { 
+            font-family: 'Cinzel', serif; 
+            font-size: 1.1rem; 
+            letter-spacing: 3px; 
+            color: #FFFFFF; 
+            margin-bottom: 6px; 
+            text-transform: uppercase; 
+        }
+
+        .mvt-desc { 
+            font-size: 0.7rem; 
+            letter-spacing: 4px; 
+            color: #666; 
+            text-transform: uppercase; 
+            font-weight: 300;
+        }
+
+        .mvt-myth-detail {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 200;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #D4AF37;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 2s ease, transform 2s ease;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+            pointer-events: none;
+        }
+
+        /* SCROLL REVEAL CLASS */
+        .mvt-row.in-focus .mvt-myth-detail {
+            opacity: 0.9;
+            transform: translateY(0);
+        }
+
+        /* --- UPDATED COLLABORATOR LOGOS --- */
+        .logo-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 40px auto;
+            max-width: 1000px;
+            padding: 20px;
+        }
+
+        .logo-row img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            opacity: 0.6;
+            /* Added transform to transition for the 'grow' effect */
+            transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+            will-change: transform, filter;
+        }
+
+        .logo-row img:hover { 
+            opacity: 1; 
+            /* Scaled up by 15% */
+            transform: scale(1.15); 
+            /* Enhanced white glow using drop-shadow */
+            filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+        }
+
+        @media (max-width: 900px) {
+            .carousel-wrapper { grid-template-columns: 1fr; }
+            .image-carousel { max-width: 400px; justify-self: center; }
+            .intro-text { order: -1; text-align: center; }
+        }
+
+        .audio-container {
+            width: 100%;
+            margin: 0 auto;
+            display: block; 
+            text-align: center;
+        }
+
+        #player-placeholder .player-container {
+            margin: 0 auto 80px auto !important;
+            max-width: 700px !important;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        #player-placeholder .console {
+            flex: 1 !important; 
+            border: 1px solid rgba(212, 175, 55, 0.5) !important;
+            box-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.2), 
+                inset 0 0 12px rgba(212, 175, 55, 0.25) !important; 
+            transition: all 0.5s ease !important;
+        }
+
+        #player-placeholder .console:hover {
+            border-color: rgba(212, 175, 55, 0.8) !important;
+            box-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.3), 
+                inset 0 0 18px rgba(212, 175, 55, 0.4) !important; 
+        }
+        
+        #player-placeholder .skip-btn {
+            color: var(--gold) !important;
+        }
+
+        #player-placeholder .skip-btn:hover {
+            background: var(--gold) !important;
+            color: #121212 !important;
+        }
+        
+        .endorsement-link {
+            display: inline-block;
+            color: #D4AF37;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            padding: 12px 25px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.02);
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+            animation: letter-glimmer 4s infinite ease-in-out;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes letter-glimmer {
+            0%, 100% { text-shadow: 0 0 5px rgba(212, 175, 55, 0.2); border-color: rgba(212, 175, 55, 0.2); box-shadow: 0 0 5px rgba(212, 175, 55, 0.05); }
+            50% { text-shadow: 0 0 15px rgba(212, 175, 55, 0.6); border-color: rgba(212, 175, 55, 0.7); box-shadow: 0 0 15px rgba(212, 175, 55, 0.15); }
+        }
+
+        .endorsement-link:hover {
+            background: rgba(212, 175, 55, 0.1);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 1);
+            border-color: #D4AF37;
+            transform: translateY(-2px);
+        }
+
+        .letter-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .letter-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .letter-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.2);
+        }
+
+        .letter-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            display: block;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -50px;
+            right: -10px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .close-modal:hover {
+            opacity: 1;
+            color: #D4AF37;
+        }
+        
+        .signup-container {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(10, 10, 10, 0.8);
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            animation: pulse-glow-box 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow-box {
+            0%, 100% { border-color: rgba(212, 175, 55, 0.2); box-shadow: 0 0 15px rgba(212, 175, 55, 0.1); }
+            50% { border-color: rgba(212, 175, 55, 0.6); box-shadow: 0 0 30px rgba(212, 175, 55, 0.2); }
+        }
+
+        .signup-container h3 {
+            font-family: 'Cinzel', serif;
+            font-weight: 400; 
+            letter-spacing: 0.25em; 
+            color: #D4AF37;
+            margin-bottom: 10px;
+            font-size: clamp(1.2rem, 5vw, 1.75rem);
+            white-space: nowrap;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); 
+        }
+
+        .signup-container p {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .signup-form input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .signup-form input:focus {
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .signup-submit {
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 15px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .signup-submit:hover {
+            background: #D4AF37;
+            color: #000;
+        }
+
+        #success-msg {
+            display: none;
+            font-family: 'Cinzel', serif;
+            color: #D4AF37;
+            letter-spacing: 2px;
+            padding: 20px;
+        }
+     
+    </style>
+</head>
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <header class="hero" id="hero">
+        	<h1 data-text="TAlES fOr All TiME">TAlES fOr All TiME<span class="tm-mark">&trade;</span></h1>
+        <div class="hero-text-block">
+            <p class="hero-main-sub">A CINEMATIC AUDIO-VISUAL ODYSSEY FEATURING THE LONDON SYMPHONY ORCHESTRA</p>
+            <p class="hero-details">15 GREEK MYTHS REIMAGINED THROUGH THE ENCHANTED LANDSCAPES OF THE NEW FOREST</p>
+            <p class="hero-credits">COMPOSED & PRODUCED BY <strong>TIM SEYMOUR</strong> ILLUSTRATED BY <strong>COURTNEY LEGGETT</strong></p>
+            <p class="hero-date">COMING 2026 / 2027</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+<div class="container">
+
+    	<hr>
+        
+        <!-- INTEGRATED VIDEO PLAYER HEADER -->
+	<h2 class="section-label">The Odyssey</h2>
+
+	<div class="video-container">
+	<iframe title="vimeo-player" 
+        	src="https://player.vimeo.com/video/1196905571?h=93cf8301fd&title=0&byline=0&portrait=0" 
+        	width="100%" 
+        	height="100%" 
+        	frameborder="0" 
+        	referrerpolicy="strict-origin-when-cross-origin" 
+        	allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"   
+        	allowfullscreen>
+	</iframe>
+	</div>
+	<p style="font-size: 12px; color: #a0a0a0; text-align: center;">
+    		For the best viewing experience, please click the <strong>Settings ⚙</strong> icon in the bottom right corner of the video player and select <strong>Quality > 4K</strong>.
+	</p>
+
+	<!-- ARTWORK & FEATURE -->
+        <div class="intro-carousel-container">
+            <div class="carousel-wrapper">
+                <div class="image-carousel" id="leftCarousel">
+                    <div class="carousel-item"><img src="/images/courtney-leggett-2.jpg" alt="Ancient Tree Artwork"></div>
+                    <div class="carousel-item"><img src="/images/courtney-leggett-1.jpg" alt="Raven Artwork"></div>
+                    <div class="carousel-item"><img src="/images/courtney-leggett-5.jpg" alt="Siren Artwork"></div>
+                    <div class="carousel-item"><img src="/images/courtney-leggett-3.jpg" alt="Tree Artwork"></div>
+                </div>
+
+                <div class="intro-text">
+                    <p>A cinematic reimagining of 15 ancient myths recorded with the <strong>London Symphony Orchestra</strong> at St Luke's.</p>
+                    <p>Grounding universal legends in the moss-drenched textures of the New Forest, <strong><em>Tales For All Time</em></strong> is a collaboration between composer <strong>Tim Seymour</strong> and painter <strong>Courtney Leggett</strong>.</p>
+                    <p>Each musical movement is accompanied by an evolving 2.5D animated tableau, breathing life into physical art.</p>
+                </div>
+
+                <div class="image-carousel" id="rightCarousel">
+                    <div class="carousel-item"><img src="/images/courtney-leggett-1.jpg" alt="Raven Artwork"></div>
+                    <div class="carousel-item"><img src="/images/courtney-leggett-2.jpg" alt="Ancient Tree Artwork"></div>
+                    <div class="carousel-item"><img src="/images/courtney-leggett-3.jpg" alt="Siren Artwork"></div>
+                    <div class="carousel-item"><img src="/images/courtney-leggett-5.jpg" alt="Tree Artwork"></div>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="nav-btn" onclick="scrollDoubleCarousel(-1)">«</button>
+                <p class="carousel-hint">ARTWORK GALLERY</p>
+                <button class="nav-btn" onclick="scrollDoubleCarousel(1)">»</button>
+            </div>
+        </div>
+
+	<!-- CUSTOM AUDIO PLAYER -->
+        <div class="audio-container">
+
+            <div id="player-placeholder">
+                <ul id="playlist" style="display: none !important;">
+                    <li class="track active" data-src="/audio/Destiny.m4a">XIV. Destiny (preview)</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr style="margin-top: 60px;">
+
+	<!-- MOVEMENT SECTIONS -->
+        <h2 class="section-label">The Movements</h2>
+        
+        <div class="movements-classic-list">
+            <div class="mvt-row">
+                <div class="mvt-number">I.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Icarus' Flight</div>
+                    <div class="mvt-desc">Ambition</div>
+                    <div class="mvt-myth-detail">He soared toward the sun with reckless abandon...</div>
+                </div>
+            </div>
+            
+            <div class="mvt-row">
+                <div class="mvt-number">II.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Taming Pegasus</div>
+                    <div class="mvt-desc">Unity</div>
+                    <div class="mvt-myth-detail">With golden reins the wild spirit was harnessed...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">III.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Fall From Grace</div>
+                    <div class="mvt-desc">Hubris</div>
+                    <div class="mvt-myth-detail">Cast back down into the depths below...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">IV.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Siren Seduction</div>
+                    <div class="mvt-desc">Desire</div>
+                    <div class="mvt-myth-detail">Enchanted by an alluring melody...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">V.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Pandora's Box</div>
+                    <div class="mvt-desc">Curiosity</div>
+                    <div class="mvt-myth-detail">One peek inside released all but hope...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">VI.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Swan Song</div>
+                    <div class="mvt-desc">Allure</div>
+                    <div class="mvt-myth-detail">Enamoured and veiled, he pursued his heart's desire...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">VII.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Star-Crossed Lovers</div>
+                    <div class="mvt-desc">Tragedy</div>
+                    <div class="mvt-myth-detail">Entwined by fate, they ascended into eternity...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">VIII.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Orpheus' Persuasion</div>
+                    <div class="mvt-desc">Eloquence</div>
+                    <div class="mvt-myth-detail">His songs of serenity moved the most savage of beasts...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">IX.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Tears Of Babylon</div>
+                    <div class="mvt-desc">Woe</div>
+                    <div class="mvt-myth-detail">Rivers wrought from the grief of a long lost kingdom...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">X.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Hidden Psyche</div>
+                    <div class="mvt-desc">Vulnerability</div>
+                    <div class="mvt-myth-detail">In darkness, she sought love in a single flicker...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">XI.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Narcissus' Trance</div>
+                    <div class="mvt-desc">Obsession</div>
+                    <div class="mvt-myth-detail">Lost in his reflection as time dissolved...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">XII.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Halcyon Days</div>
+                    <div class="mvt-desc">Serenity</div>
+                    <div class="mvt-myth-detail">A moment of calm in a thunderous winter's storm...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">XIII.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">To Elysium</div>
+                    <div class="mvt-desc">Transcendence</div>
+                    <div class="mvt-myth-detail">At earth's end the brave united in virtuous fields...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">XIV.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Destiny</div>
+                    <div class="mvt-desc">Fate</div>
+                    <div class="mvt-myth-detail">Ancient threads woven in time to heal a broken world...</div>
+                </div>
+            </div>
+
+            <div class="mvt-row">
+                <div class="mvt-number">XV.</div>
+                <div class="mvt-content">
+                    <div class="mvt-title">Ever After</div>
+                    <div class="mvt-desc">Legacy</div>
+                    <div class="mvt-myth-detail">Eternally they danced in everlasting peace...</div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+	<!-- SHEET MUSIC FLIPBOOK -->
+        <h2 class="section-label">The Score</h2>
+        <div id="flipbook-placeholder" 
+     		data-pdf="/pdfs/tales-for-all-time-score.pdf" 
+     		data-bg="/images/Tales-For-All-Time-bg.gif">
+    		<div id="flipbook-viewport">
+        		<div class="container">
+            		<div class="flipbook" id="flipbook">
+                	</div>
+        		</div>
+    		</div>
+	    </div>
+
+        <hr>
+
+	<!-- CREDITS -->
+        <div class="score-footer-credits" style="text-align: center; margin: 80px auto;">
+            MUSIC COMPOSED & PRODUCED BY <strong>TIM SEYMOUR</strong> FEATURING THE <strong>LONDON SYMPHONY ORCHESTRA</strong> WITH THE <strong>LONDON CONTEMPORARY VOICES</strong> VISUAL ART BY <strong>COURTNEY LEGGETT</strong> ANIMATED AND DIRECTED BY <strong>TIM SEYMOUR</strong>
+        </div>
+
+        <hr>
+
+	<!-- PARTNERS -->
+        <h2 class="section-label">Collaborators</h2>
+		<div class="logo-row">
+    		<a href="https://lso.co.uk/" target="_blank" rel="noopener noreferrer">
+        		<img src="/logos/lso-logo.png" alt="London Symphony Orchestra">
+    		</a>
+    		<a href="https://www.londoncontemporaryvoices.co.uk/" target="_blank" rel="noopener noreferrer">
+        		<img src="/logos/LCV-logo.png" alt="London Contemporary Voices">
+    		</a>
+    		<a href="https://www.artscouncil.org.uk/" target="_blank" rel="noopener noreferrer">
+        		<img src="/logos/ace-logo.png" alt="Arts Council England">
+    		</a>
+    		<a href="https://vaughanwilliamsfoundation.org/" target="_blank" rel="noopener noreferrer">
+        		<img src="/logos/vwf-logo.png" alt="Vaughan Williams Foundation">
+    		</a>
+    		<a href="https://tim-seymour.com/" target="_self">
+        		<img src="/logos/favicon.png" alt="Tim Seymour Music">
+    		</a>
+		</div>
+        
+	<!-- ENDORSEMENT -->
+        <div class="endorsement-container" style="text-align: center; margin-bottom: 40px;">
+            <button type="button" onclick="openLetter()" class="endorsement-link" style="background:none; cursor:pointer; outline:none;">
+                    View Project Endorsement Letter (LCV)
+            </button>
+        </div>
+        
+	  <!-- SIGNUP -->
+          <div class="signup-section">
+            <div class="signup-container">
+                <div id="bottom" style="position: absolute; margin-top: -120px;"></div>
+        
+                <div id="form-content">
+                    <h3>TALES UNTOLD</h3>
+                    <p>Be the first to experience the myths & legends</p>
+        
+                    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+        
+                    <form action="https://docs.google.com/forms/d/e/1FAIpQLSdYRrRYJtL-DDGGj44HstORJ6jUQvWmArNzsoozt4Z_49bI9w/formResponse" 
+                          method="post" 
+                          target="hidden_iframe" 
+                          onsubmit="submitted=true;" 
+                          class="signup-form">
+            
+                        <input type="text" name="entry.90022461" placeholder="NAME" required>
+                        <input type="email" name="entry.1977158895" placeholder="EMAIL ADDRESS" required>    
+            
+                        <button type="submit" class="signup-submit">SUBSCRIBE TO THE TALES</button>
+                    </form>
+                </div>
+    
+                <div id="success-msg" style="display:none; text-align: center;">
+                    <h3 style="color: #c5a059; letter-spacing: 2.5px; font-family: 'Cinzel', serif; margin-bottom: 10px;">THE TALES BEGIN</h3>
+                    <p style="color: #aaa; font-weight: 300; letter-spacing: 1px; font-size: 1rem;">The story unfolds in time...</p>
+                    <br>
+                    <button onclick="location.reload()" class="signup-submit" style="width: auto; padding: 12px 30px; cursor: pointer;">
+                        RETURN TO THE TALES
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="letterModal" class="letter-modal">
+        <div class="letter-content">
+            <button class="close-modal" onclick="closeLetter()">&times;</button>
+            <img src="/images/lcv-endorsement-letter-for-tim-seymour.jpg" alt="LCV Endorsement Letter">
+        </div>
+    </div>
+    
+    <div id="footer-placeholder"></div>
+
+    <script src="/player.js"></script>
+
+<script>
+    var submitted = false;
+
+    // --- CAROUSEL LOGIC ---
+    function scrollDoubleCarousel(direction) {
+        const leftCarousel = document.getElementById('leftCarousel');
+        const rightCarousel = document.getElementById('rightCarousel');
+        const scrollAmount = leftCarousel.clientWidth;
+        leftCarousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        rightCarousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+
+    // --- MODAL LOGIC ---
+    function openLetter() {
+        const modal = document.getElementById('letterModal');
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeLetter() {
+        const modal = document.getElementById('letterModal');
+        modal.classList.remove('show');
+        document.body.style.overflow = 'auto'; 
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('letterModal');
+        if (event.target == modal) { closeLetter(); }
+    }
+
+    // --- SCROLL REVEAL OBSERVER (Optimized for Top-Third Reading) ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const movementRows = document.querySelectorAll('.mvt-row');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-focus');
+                } else {
+                    entry.target.classList.remove('in-focus');
+                }
+            });
+        }, { 
+            // -15% Top: Fades in quickly
+            // -55% Bottom: Fades out before it hits the bottom half of the screen
+            rootMargin: '-15% 0% -55% 0%', 
+            threshold: 0.1 
+        });
+        movementRows.forEach(row => observer.observe(row));
+    });
+
+    // --- HERO & NAV SCROLL ---
+    window.addEventListener('load', () => {
+        document.getElementById('hero').classList.add('reveal');
+    });
+
+    window.onscroll = function() {
+        var nav = document.getElementById('main-nav');
+        if (nav) {
+            nav.style.background = (window.pageYOffset > 50) 
+                ? "rgba(10, 10, 10, 0.98)" 
+                : "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%)";
+        }    
+    };
+
+    // --- CONSTRAINED 2.5D TITLE PARALLAX (Desktop Only Guard) ---
+    // This prevents the mobile 'jitter' and non-existent mouse errors
+    if (window.innerWidth > 1024) {
+    let isLatched = false; 
+
+    document.addEventListener('mousemove', (e) => {
+        const hero = document.getElementById('hero');
+        const title = hero.querySelector('h1');
+        if (!hero || !title) return;
+
+        const rect = hero.getBoundingClientRect();
+        const mouseRelY = e.clientY - rect.top;
+        const heroHeight = rect.height;
+        
+        // This is your single "Source of Truth" for the window
+        const isInZone = mouseRelY > (heroHeight * 0.1) && mouseRelY < (heroHeight * 0.8);
+
+        if (isInZone) {
+            if (!isLatched) {
+                // Smoothly engage
+                title.classList.add('is-latched');
+                title.style.transition = "transform 2s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+                isLatched = true;
+            } else {
+                // Follow mouse
+                title.style.transition = "transform 0.2s ease-out"; 
+            }
+
+            const xOffset = (e.clientX - window.innerWidth / 2) / 180;
+            const yOffset = (e.clientY - window.innerHeight / 2) / 50;
+            title.style.transform = `rotateY(${xOffset}deg) rotateX(${-yOffset}deg) translateZ(50px)`;
+            
+        } else {
+            // Smoothly reset when outside the range
+            if (isLatched) {
+                title.classList.remove('is-latched');
+                title.style.transition = "transform 2.0s cubic-bezier(0.22, 1, 0.36, 1)";
+                title.style.transform = `rotateY(0deg) rotateX(0deg) translateZ(0px)`;
+                isLatched = false;
+            }
+        }
+    });
+}
+
+    // --- COMPONENT LOADERS ---
+    fetch('/menu.html').then(res => res.text()).then(data => { 
+        document.getElementById('nav-placeholder').innerHTML = data; 
+    });
+    fetch('/footer.html').then(res => res.text()).then(data => { 
+        document.getElementById('footer-placeholder').innerHTML = data; 
+    });
+
+    // --- VIDEO HANDSHAKE ---
+    fetch('/video-component.html').then(res => res.text()).then(data => {
+        const placeholder = document.getElementById('video-placeholder');
+        if (placeholder) {
+            // 1. Capture the page-specific tracks before wiping the placeholder
+            const localTracks = Array.from(placeholder.querySelectorAll('.v-track'));
+        
+            // 2. Inject the clean, empty player layout UI
+            placeholder.innerHTML = data;
+
+            // 3. Dynamically load the player engine script
+            const script = document.createElement('script');
+            script.src = '/video.js';
+            script.onload = () => { 
+                // 4. Pass the captured tracks straight into the execution engine
+                if (typeof initVideoPlayer === "function") initVideoPlayer(localTracks); 
+            };
+            document.body.appendChild(script);
+        }
+    });
+
+
+    // --- PLAYER HANDSHAKE ---
+    fetch('/player-component.html').then(res => res.text()).then(data => {
+        const placeholder = document.getElementById('player-placeholder');
+        const localPlaylist = placeholder.querySelector('#playlist');
+        placeholder.innerHTML = data; 
+        if (localPlaylist) {
+            const target = document.getElementById('playlist-target');
+            if (target) target.appendChild(localPlaylist);
+            const firstTrack = localPlaylist.querySelector('.track');
+            if (firstTrack && document.getElementById('audio')) {
+                document.getElementById('audio-source').src = firstTrack.getAttribute('data-src');
+                document.getElementById('track-title').innerText = firstTrack.innerText.trim();
+                document.getElementById('audio').load();
+            }
+        }
+        setTimeout(() => { if (typeof initPlayer === "function") initPlayer(); }, 50);
+    });
+
+    // --- FLIPBOOK HANDSHAKE ---
+    fetch('/flipbook-component.html').then(res => res.text()).then(data => {
+        const placeholder = document.getElementById('flipbook-placeholder');
+        const pdfPath = placeholder.getAttribute('data-pdf');
+        const bgPath = placeholder.getAttribute('data-bg');
+        placeholder.innerHTML = data;
+        const wrapper = placeholder.querySelector('.flipbook-wrapper');
+        if (wrapper && bgPath) wrapper.style.backgroundImage = `url('${bgPath}')`;
+        
+        const script = document.createElement('script');
+        script.src = '/flipbook.js';
+        script.onload = () => { if (typeof initFlipbook === "function") initFlipbook(pdfPath); };
+        document.body.appendChild(script);
+    });
+
+    // --- FORM LOGIC ---
+    function showSuccess() {
+        const formContent = document.getElementById('form-content');
+        const successMsg = document.getElementById('success-msg');
+        if (formContent) formContent.style.display = 'none';
+        if (successMsg) successMsg.style.display = 'block';
+    }
+
+    const iframe = document.getElementById('hidden_iframe');
+    if (iframe) {
+        iframe.onload = () => { if (submitted) showSuccess(); };
+    }
+
+    function forceScrollToBottom() {
+        if (window.location.hash === '#bottom') {
+            const target = document.getElementById('bottom');
+            if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 300);
+        }
+    }
+    window.addEventListener('load', forceScrollToBottom);
+</script>
+</body>
+</html>
