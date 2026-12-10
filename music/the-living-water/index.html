@@ -260,6 +260,18 @@
             color: #D4AF37;
         }
 
+		/* 3. TYPOGRAPHY OVERRIDE FOR "THE LIVING WATER" */
+		.hero-text-block .hero-main-sub {
+    		font-family: 'Gabriola', 'Apple Chancery', 'Snell Roundhand', 'Cinzel', cursive, serif;
+    		font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    		font-weight: 400;
+    		font-style: italic;
+    		text-transform: none;
+    		letter-spacing: 0.02em;
+    		line-height: 1.15;
+    		margin: 0.15rem 0 1rem;
+		}
+		
         .tm-mark {
             font-family: 'Cinzel', serif;
             font-size: 0.25em;
@@ -723,226 +735,28 @@
 </head>
 <body>
 
-    <div id="nav-placeholder"></div>
+	<div id="nav-placeholder"></div>
 
-    <header class="hero" id="hero">
-        	<h1 data-text="TAlES fOr All TiME">TAlES fOr All TiME<span class="tm-mark">&trade;</span></h1>
-        <div class="hero-text-block">
-            <p class="hero-main-sub">A CINEMATIC AUDIO-VISUAL ODYSSEY FEATURING THE LONDON SYMPHONY ORCHESTRA</p>
-            <p class="hero-details">15 GREEK MYTHS REIMAGINED THROUGH THE ENCHANTED LANDSCAPES OF THE NEW FOREST</p>
-            <p class="hero-credits">COMPOSED & PRODUCED BY <strong>TIM SEYMOUR</strong> ILLUSTRATED BY <strong>COURTNEY LEGGETT</strong></p>
-            <p class="hero-date">COMING 2026 / 2027</p>
-        </div>
-    </header>
+	<header class="hero" id="hero">
+    	<h1 data-text="TAlES fOr All TiME">TAlES fOr All TiME<span class="tm-mark">&trade;</span></h1>
+    	<div class="hero-text-block">
+        	<p class="hero-main-sub">The Living Water</p>
+        	<p class="hero-credits">COMPOSED &amp; PRODUCED BY <strong>TIM SEYMOUR</strong>
+    	</div>
 
-    <div class="container">
+    	<!-- CUSTOM AUDIO PLAYER -->
+    	<div class="audio-container" style="margin-top: 28px;">
+        	<div id="player-placeholder">
+            	<ul id="playlist" style="display: none !important;">
+                	<li class="track active" data-src="/audio/Destiny.m4a">XIV. Destiny (preview)</li>
+            	</ul>
+        	</div>
+    	</div>
+	</header>
 
-<div class="container">
+	<hr>
 
-    	<hr>
-        
-        <!-- INTEGRATED VIDEO PLAYER HEADER -->
-	<h2 class="section-label">The Odyssey</h2>
-
-	<div class="video-container">
-	<iframe title="vimeo-player" 
-        	src="https://player.vimeo.com/video/1196905571?h=93cf8301fd&title=0&byline=0&portrait=0" 
-        	width="100%" 
-        	height="100%" 
-        	frameborder="0" 
-        	referrerpolicy="strict-origin-when-cross-origin" 
-        	allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"   
-        	allowfullscreen>
-	</iframe>
-	</div>
-	<p style="font-size: 12px; color: #a0a0a0; text-align: center;">
-    		For the best viewing experience, please click the <strong>Settings ⚙</strong> icon in the bottom right corner of the video player and select <strong>Quality > 4K</strong>.
-	</p>
-
-	<!-- ARTWORK & FEATURE -->
-        <div class="intro-carousel-container">
-            <div class="carousel-wrapper">
-                <div class="image-carousel" id="leftCarousel">
-                    <div class="carousel-item"><img src="/images/courtney-leggett-2.jpg" alt="Ancient Tree Artwork"></div>
-                    <div class="carousel-item"><img src="/images/courtney-leggett-1.jpg" alt="Raven Artwork"></div>
-                    <div class="carousel-item"><img src="/images/courtney-leggett-5.jpg" alt="Siren Artwork"></div>
-                    <div class="carousel-item"><img src="/images/courtney-leggett-3.jpg" alt="Tree Artwork"></div>
-                </div>
-
-                <div class="intro-text">
-                    <p>A cinematic reimagining of 15 ancient myths recorded with the <strong>London Symphony Orchestra</strong> at St Luke's.</p>
-                    <p>Grounding universal legends in the moss-drenched textures of the New Forest, <strong><em>Tales For All Time</em></strong> is a collaboration between composer <strong>Tim Seymour</strong> and painter <strong>Courtney Leggett</strong>.</p>
-                    <p>Each musical movement is accompanied by an evolving 2.5D animated tableau, breathing life into physical art.</p>
-                </div>
-
-                <div class="image-carousel" id="rightCarousel">
-                    <div class="carousel-item"><img src="/images/courtney-leggett-1.jpg" alt="Raven Artwork"></div>
-                    <div class="carousel-item"><img src="/images/courtney-leggett-2.jpg" alt="Ancient Tree Artwork"></div>
-                    <div class="carousel-item"><img src="/images/courtney-leggett-3.jpg" alt="Siren Artwork"></div>
-                    <div class="carousel-item"><img src="/images/courtney-leggett-5.jpg" alt="Tree Artwork"></div>
-                </div>
-            </div>
-
-            <div class="carousel-controls">
-                <button class="nav-btn" onclick="scrollDoubleCarousel(-1)">«</button>
-                <p class="carousel-hint">ARTWORK GALLERY</p>
-                <button class="nav-btn" onclick="scrollDoubleCarousel(1)">»</button>
-            </div>
-        </div>
-
-	<!-- CUSTOM AUDIO PLAYER -->
-        <div class="audio-container">
-
-            <div id="player-placeholder">
-                <ul id="playlist" style="display: none !important;">
-                    <li class="track active" data-src="/audio/Destiny.m4a">XIV. Destiny (preview)</li>
-                </ul>
-            </div>
-        </div>
-
-        <hr style="margin-top: 60px;">
-
-	<!-- MOVEMENT SECTIONS -->
-        <h2 class="section-label">The Movements</h2>
-        
-        <div class="movements-classic-list">
-            <div class="mvt-row">
-                <div class="mvt-number">I.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Icarus' Flight</div>
-                    <div class="mvt-desc">Ambition</div>
-                    <div class="mvt-myth-detail">He soared toward the sun with reckless abandon...</div>
-                </div>
-            </div>
-            
-            <div class="mvt-row">
-                <div class="mvt-number">II.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Taming Pegasus</div>
-                    <div class="mvt-desc">Unity</div>
-                    <div class="mvt-myth-detail">With golden reins the wild spirit was harnessed...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">III.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Fall From Grace</div>
-                    <div class="mvt-desc">Hubris</div>
-                    <div class="mvt-myth-detail">Cast back down into the depths below...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">IV.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Siren Seduction</div>
-                    <div class="mvt-desc">Desire</div>
-                    <div class="mvt-myth-detail">Enchanted by an alluring melody...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">V.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Pandora's Box</div>
-                    <div class="mvt-desc">Curiosity</div>
-                    <div class="mvt-myth-detail">One peek inside released all but hope...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">VI.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Swan Song</div>
-                    <div class="mvt-desc">Allure</div>
-                    <div class="mvt-myth-detail">Enamoured and veiled, he pursued his heart's desire...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">VII.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Star-Crossed Lovers</div>
-                    <div class="mvt-desc">Tragedy</div>
-                    <div class="mvt-myth-detail">Entwined by fate, they ascended into eternity...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">VIII.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Orpheus' Persuasion</div>
-                    <div class="mvt-desc">Eloquence</div>
-                    <div class="mvt-myth-detail">His songs of serenity moved the most savage of beasts...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">IX.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Tears Of Babylon</div>
-                    <div class="mvt-desc">Woe</div>
-                    <div class="mvt-myth-detail">Rivers wrought from the grief of a long lost kingdom...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">X.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Hidden Psyche</div>
-                    <div class="mvt-desc">Vulnerability</div>
-                    <div class="mvt-myth-detail">In darkness, she sought love in a single flicker...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">XI.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Narcissus' Trance</div>
-                    <div class="mvt-desc">Obsession</div>
-                    <div class="mvt-myth-detail">Lost in his reflection as time dissolved...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">XII.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Halcyon Days</div>
-                    <div class="mvt-desc">Serenity</div>
-                    <div class="mvt-myth-detail">A moment of calm in a thunderous winter's storm...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">XIII.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">To Elysium</div>
-                    <div class="mvt-desc">Transcendence</div>
-                    <div class="mvt-myth-detail">At earth's end the brave united in virtuous fields...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">XIV.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Destiny</div>
-                    <div class="mvt-desc">Fate</div>
-                    <div class="mvt-myth-detail">Ancient threads woven in time to heal a broken world...</div>
-                </div>
-            </div>
-
-            <div class="mvt-row">
-                <div class="mvt-number">XV.</div>
-                <div class="mvt-content">
-                    <div class="mvt-title">Ever After</div>
-                    <div class="mvt-desc">Legacy</div>
-                    <div class="mvt-myth-detail">Eternally they danced in everlasting peace...</div>
-                </div>
-            </div>
-        </div>
-
-        <hr>
+	<div class="container">
 
 	<!-- SHEET MUSIC FLIPBOOK -->
         <h2 class="section-label">The Score</h2>
@@ -961,7 +775,7 @@
 
 	<!-- CREDITS -->
         <div class="score-footer-credits" style="text-align: center; margin: 80px auto;">
-            MUSIC COMPOSED & PRODUCED BY <strong>TIM SEYMOUR</strong> FEATURING THE <strong>LONDON SYMPHONY ORCHESTRA</strong> WITH THE <strong>LONDON CONTEMPORARY VOICES</strong> VISUAL ART BY <strong>COURTNEY LEGGETT</strong> ANIMATED AND DIRECTED BY <strong>TIM SEYMOUR</strong>
+            MUSIC COMPOSED & PRODUCED BY <strong>TIM SEYMOUR</strong> FEATURING <strong>FAME'S ORCHESTRA</strong>
         </div>
 
         <hr>
@@ -969,73 +783,15 @@
 	<!-- PARTNERS -->
         <h2 class="section-label">Collaborators</h2>
 		<div class="logo-row">
-    		<a href="https://lso.co.uk/" target="_blank" rel="noopener noreferrer">
-        		<img src="/logos/lso-logo.png" alt="London Symphony Orchestra">
     		</a>
-    		<a href="https://www.londoncontemporaryvoices.co.uk/" target="_blank" rel="noopener noreferrer">
-        		<img src="/logos/LCV-logo.png" alt="London Contemporary Voices">
-    		</a>
-    		<a href="https://www.artscouncil.org.uk/" target="_blank" rel="noopener noreferrer">
-        		<img src="/logos/ace-logo.png" alt="Arts Council England">
-    		</a>
-    		<a href="https://vaughanwilliamsfoundation.org/" target="_blank" rel="noopener noreferrer">
-        		<img src="/logos/vwf-logo.png" alt="Vaughan Williams Foundation">
-    		</a>
-    		<a href="https://tim-seymour.com/" target="_self">
+			<a href="https://tim-seymour.com/" target="_self">
         		<img src="/logos/favicon.png" alt="Tim Seymour Music">
+    		</a>
+    		<a href="https://fames-project.com/" target="_blank" rel="noopener noreferrer">
+        		<img src="/logos/FAMES-logo-white-transparent_LK.png" alt="FAME'S ORCHESTRA">
     		</a>
 		</div>
         
-	<!-- ENDORSEMENT -->
-        <div class="endorsement-container" style="text-align: center; margin-bottom: 40px;">
-            <button type="button" onclick="openLetter()" class="endorsement-link" style="background:none; cursor:pointer; outline:none;">
-                    View Project Endorsement Letter (LCV)
-            </button>
-        </div>
-        
-	  <!-- SIGNUP -->
-          <div class="signup-section">
-            <div class="signup-container">
-                <div id="bottom" style="position: absolute; margin-top: -120px;"></div>
-        
-                <div id="form-content">
-                    <h3>TALES UNTOLD</h3>
-                    <p>Be the first to experience the myths & legends</p>
-        
-                    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-        
-                    <form action="https://docs.google.com/forms/d/e/1FAIpQLSdYRrRYJtL-DDGGj44HstORJ6jUQvWmArNzsoozt4Z_49bI9w/formResponse" 
-                          method="post" 
-                          target="hidden_iframe" 
-                          onsubmit="submitted=true;" 
-                          class="signup-form">
-            
-                        <input type="text" name="entry.90022461" placeholder="NAME" required>
-                        <input type="email" name="entry.1977158895" placeholder="EMAIL ADDRESS" required>    
-            
-                        <button type="submit" class="signup-submit">SUBSCRIBE TO THE TALES</button>
-                    </form>
-                </div>
-    
-                <div id="success-msg" style="display:none; text-align: center;">
-                    <h3 style="color: #c5a059; letter-spacing: 2.5px; font-family: 'Cinzel', serif; margin-bottom: 10px;">THE TALES BEGIN</h3>
-                    <p style="color: #aaa; font-weight: 300; letter-spacing: 1px; font-size: 1rem;">The story unfolds in time...</p>
-                    <br>
-                    <button onclick="location.reload()" class="signup-submit" style="width: auto; padding: 12px 30px; cursor: pointer;">
-                        RETURN TO THE TALES
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="letterModal" class="letter-modal">
-        <div class="letter-content">
-            <button class="close-modal" onclick="closeLetter()">&times;</button>
-            <img src="/images/lcv-endorsement-letter-for-tim-seymour.jpg" alt="LCV Endorsement Letter">
-        </div>
-    </div>
-    
     <div id="footer-placeholder"></div>
 
     <script src="/player.js"></script>
